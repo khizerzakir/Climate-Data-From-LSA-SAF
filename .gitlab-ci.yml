@@ -1,0 +1,10 @@
+stages:
+  - lint
+
+python_import:
+  image: python:3.11
+  stage: lint
+  script:
+    - pip install --no-cache-dir uv
+    - uv sync
+    - uv run python -c "import lsasaf_cube; from lsasaf_cube.cube import load_config; print('import ok')"
